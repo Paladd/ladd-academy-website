@@ -474,7 +474,7 @@ function HomePage() {
               { icon:"📋", title:"Facilitator Training & Certification", text:"The CORE Blueprint™ Certified Facilitator program equips coaches, HR professionals, and L&D leaders with a behaviorally grounded tool and the training to use it.", link:"Join the Waitlist →", href:"#contact", external:false },
               { icon:"🏢", title:"Organizational Transformation", text:"Team assessments, leadership development programs, and organizational culture work grounded in the CORE Blueprint™ framework — for teams that want to perform and thrive.", link:"Explore →", href:"#contact", external:false },
               { icon:"📚", title:"Books & Resources", text:"Leadership fables, children's values books, and practitioner guides built on the same values-and-behaviors foundation. Tools for every stage of the development journey.", link:"Coming Soon →", href:"#products", external:false },
-              { icon:"⚡", title:"Crucible", text:"AI-powered coaching development — where coaches are forged. Transcript evaluation, AI client practice, MCC demonstration coaching, and credential-level calibration.", link:"Enter Crucible →", href:"https://crucible-laddacademy.lovable.app", external:true },
+              { icon:"⚡", title:"Crucible", text:"AI-powered coaching development — where coaches are forged. Transcript evaluation, AI client practice, master coach demonstration, and credential-level calibration.", link:"Enter Crucible →", href:"https://crucible-laddacademy.lovable.app", external:true },
             ].map((card, i) => (
               <Reveal key={i} delay={i * 0.08}>
                 <div className="what-card">
@@ -642,7 +642,7 @@ function HomePage() {
               { status:"live",  label:"Available",   icon:"🧭", title:"The Coaching Guide", text:"A coach's guide to working with CORE Blueprint™ results in one-on-one coaching engagements. Six parts, all 12 types.", action:"Purchase →", href:"#contact", external:false },
               { status:"soon",  label:"Coming Soon", icon:"📋", title:"Facilitator Certification", text:"Train to deploy the CORE Blueprint™ with individuals, teams, and organizations. Certified Facilitator program.", action:"Join Waitlist →", href:"#contact", external:false },
               { status:"soon",  label:"Coming Soon", icon:"🔄", title:"CORE Blueprint™ 360", text:"Multi-rater behavioral assessment across Inner Circle, Peer, Lead, and Authority circles. The only 360 that asks how you show up at home.", action:"Join Waitlist →", href:"#contact", external:false },
-              { status:"dev",   label:"In Beta",     icon:"⚡", title:"Crucible", text:"Where coaches are forged. AI client practice, transcript evaluation, MCC demonstration coaching, and credential-level calibration.", action:"Enter Crucible →", href:"https://crucible-laddacademy.lovable.app", external:true },
+              { status:"dev",   label:"In Beta",     icon:"⚡", title:"Crucible", text:"Where coaches are forged. AI client practice, transcript evaluation, master coach demonstration, and credential-level calibration.", action:"Enter Crucible →", href:"https://crucible-laddacademy.lovable.app", external:true },
               { status:"soon",  label:"Coming Soon", icon:"📚", title:"Books & Publications", text:"The CORE Blueprint™ book, Broken at Work, children's values books, and more. Built on the same inside-out philosophy.", action:"Notify Me →", href:"#contact", external:false },
             ].map((p, i) => (
               <Reveal key={i} delay={i * 0.07}>
