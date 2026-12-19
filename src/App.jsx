@@ -409,15 +409,33 @@ function HomePage() {
   const [email, setEmail]       = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [captureError, setCaptureError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
-  function handleCapture(e) {
+  async function handleCapture(e) {
     e.preventDefault();
     if (!name.trim() || !email.includes("@")) return;
     setSubmitting(true);
-    // Production: POST to Brevo
-    setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 1200);
+    setCaptureError("");
+    try {
+      const r = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ firstName: name.trim(), email: email.trim(), source: "home", company: honeypot }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.ok) {
+        setSubmitted(true);
+      } else {
+        setCaptureError(data.error || "We couldn't save your sign-up. Please try again.");
+      }
+    } catch {
+      setCaptureError("We couldn't reach the server. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -688,6 +706,12 @@ function HomePage() {
                   <input className="capture-input" placeholder="First name" value={name} onChange={e => setName(e.target.value)} required/>
                   <input className="capture-input" type="email" placeholder="Email address" value={email} onChange={e => setEmail(e.target.value)} required/>
                 </div>
+                <input type="text" name="company" value={honeypot} onChange={e => setHoneypot(e.target.value)}
+                  tabIndex={-1} autoComplete="off" aria-hidden="true"
+                  style={{ position:"absolute", left:"-9999px", width:1, height:1, opacity:0 }}/>
+                {captureError && (
+                  <p role="alert" style={{ color:"#F2B8B5", margin:"0 0 12px", fontSize:14 }}>{captureError}</p>
+                )}
                 <button type="submit" className="btn-primary" style={{ width:"100%", justifyContent:"center" }} disabled={submitting}>
                   {submitting ? "Joining…" : "Join the Community →"}
                 </button>
