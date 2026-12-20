@@ -1,12 +1,14 @@
 // Vercel serverless function: adds a sign-up to a Brevo list.
 // Environment variables (set in Vercel > Project > Settings > Environment Variables):
 //   BREVO_API_KEY          required, never commit it
-//   BREVO_LIST_ID          list for the home page sign-up
-//   BREVO_CEMENT_LIST_ID   list for the CEMENT self-check (optional until /cement exists)
+// Brevo list numbers are not secret, so they live here. A Vercel variable of the
+// same name, if set, overrides the number below.
+//   BREVO_LIST_ID          home page sign-up       (Brevo list 2, "Your first list")
+//   BREVO_CEMENT_LIST_ID   CEMENT self-check       (Brevo list 5)
 
 const LISTS = {
-  home: "BREVO_LIST_ID",
-  cement: "BREVO_CEMENT_LIST_ID",
+  home:   { env: "BREVO_LIST_ID",        fallback: 2 },
+  cement: { env: "BREVO_CEMENT_LIST_ID", fallback: 5 },
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -35,9 +37,9 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.BREVO_API_KEY;
-  const listId = Number(process.env[LISTS[source]]);
-  if (!apiKey || !listId) {
-    console.error(`Sign-up not configured: missing BREVO_API_KEY or ${LISTS[source]}`);
+  const listId = Number(process.env[LISTS[source].env]) || LISTS[source].fallback;
+  if (!apiKey) {
+    console.error("Sign-up not configured: missing BREVO_API_KEY");
     return res.status(500).json({ ok: false, error: "Sign-up is not available right now. Please try again later." });
   }
 
