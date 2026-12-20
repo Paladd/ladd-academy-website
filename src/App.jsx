@@ -692,10 +692,9 @@ function HomePage() {
           {submitted ? (
             <Reveal>
               <div className="capture-success">
-                <span className="capture-success-icon">🌱</span>
                 <p className="capture-success-text">
-                  <strong style={{ color:GOLD }}>You're in, {name.split(" ")[0]}.</strong><br/>
-                  Watch your inbox for a welcome from LADD Academy. Haven't taken the assessment yet? <a href="https://core-blueprint.laddacademy.com">Start here.</a>
+                  <strong style={{ color:GOLD }}>Thanks, {name.trim().split(" ")[0]}. You're on the list.</strong><br/>
+                  You'll hear from LADD Academy soon.
                 </p>
               </div>
             </Reveal>
