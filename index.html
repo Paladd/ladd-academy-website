@@ -1,19 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="LADD Academy — Building Leaders from the Inside Out. Values-based, behaviorally grounded human development for individuals, coaches, and organizations." />
-    <meta name="keywords" content="LADD Academy, leadership development, CORE Blueprint, executive coaching, behavioral assessment, coach certification" />
-    <meta property="og:title" content="LADD Academy — Building Leaders from the Inside Out" />
-    <meta property="og:description" content="Values-based human development through the CORE Blueprint™ assessment, coaching, and certification programs." />
-    <meta property="og:url" content="https://laddacademy.com" />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>LADD Academy — Building Leaders from the Inside Out</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LADD Academy | Building leaders from the inside out</title>
+<meta name="description" content="LADD Academy is a Connecticut-based, veteran-owned human development company founded by Paul Ladd, author of Broken at Work.">
+<link rel="canonical" href="https://laddacademy.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LADD Academy | Building leaders from the inside out">
+<meta property="og:description" content="LADD Academy is a Connecticut-based, veteran-owned human development company founded by Paul Ladd, author of Broken at Work.">
+<meta property="og:url" content="https://laddacademy.com/">
+<meta property="og:image" content="https://laddacademy.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFDF8;--alt:#F4EEE4;--ink:#0E2230;--soft:#4B5A66;--navy:#093446;--gold:#9C7414;--goldb:#C8962E;--line:#E4DCCF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0 0 .45em;color:var(--navy)}
+h2{font-size:clamp(30px,4vw,44px)}
+em.g{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding-block:84px}
+.eye{color:var(--gold);font-weight:600;font-size:15px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--navy)}
+.solid{background:var(--navy);color:#fff}.solid:hover{background:#0D4660}
+.line{background:transparent;color:var(--navy)}.line:hover{background:#09344610}
+.lead{font-size:19px;color:var(--soft);max-width:36em}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.draft{background:#FFF3D6!important;outline:2px dashed var(--goldb);outline-offset:2px}
+:focus-visible{outline:3px solid var(--goldb);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ann{background:var(--navy);color:#fff;text-align:center;font-size:15px;padding:10px 16px}
+.ann a{color:#E9C77E;margin-left:8px;text-decoration:none;font-weight:600}
+.nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-weight:700;font-size:23px;color:var(--navy);text-decoration:none;line-height:1.1}
+.logo small{display:block;font:600 11px Inter,sans-serif;color:var(--gold);letter-spacing:.04em}
+.links{display:flex;gap:24px;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+.links a.btn{color:#fff}
+@media(max-width:980px){.links a:not(.btn){display:none}}
+</style>
+<div class="ann">New: <em>Broken at Work</em> by Paul Ladd is out now in paperback and Kindle.<a href="/broken-at-work">See the book</a></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true" style="flex:none"><path d="M 50 3 C 50 3 12 16 7 19 L 7 52 C 7 76 30 91 50 97 C 70 91 93 76 93 52 L 93 19 C 88 16 50 3 50 3 Z" fill="#093446"/><line x1="50" y1="22" x2="50" y2="82" stroke="#C8962E" stroke-width="2.2" stroke-linecap="round"/><path d="M 50 14 L 44 26 L 50 22 L 56 26 Z" fill="#C8962E"/><line x1="36" y1="40" x2="64" y2="40" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/><line x1="40" y1="53" x2="60" y2="53" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/><line x1="44" y1="66" x2="56" y2="66" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/></svg><span>LADD Academy<small>Est. 2026</small></span></a>
+  <nav class="links"><a href="#about">About</a><a href="/broken-at-work">Broken at Work</a><a href="/focus">Find your focus</a><a href="#soon">Coming soon</a><a href="#contact">Contact</a><a class="btn solid" href="#join" style="min-height:42px">Join the mailing list</a></nav>
+</div></header>
+
+<style>
+.hero{padding-block:72px 92px;text-align:center}
+.hero .q{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(22px,3vw,32px);color:var(--soft);margin:0 0 28px}
+.hero .rule{width:56px;height:3px;background:var(--goldb);margin:0 auto 32px}
+.hero h1{font-size:clamp(46px,7.5vw,96px);font-weight:900;letter-spacing:-.015em;margin-bottom:18px}
+.hero .tag{color:var(--gold);font-weight:600;font-size:16px;margin:0 0 22px}
+.hero .lead{margin:0 auto;font-size:20px}
+.hero .acts{justify-content:center}
+</style>
+<section class="hero"><div class="wrap">
+  <p class="q">"Who are you when life presses in?"</p>
+  <div class="rule"></div>
+  <h1>Building leaders<br><em class="g">from the inside out.</em></h1>
+  <p class="tag">LADD Academy · Human development</p>
+  <p class="lead">Values-based. Behaviorally grounded. Built for the people who want to lead their lives as well as they lead their work.</p>
+  <div class="acts"><a class="btn solid" href="/focus">Find your leadership focus</a><a class="btn line" href="#founder">Meet the founder</a></div>
+</div></section>
+
+<style>
+.phil{background:var(--alt);border-block:1px solid var(--line);text-align:center;padding-block:72px}
+.phil blockquote{margin:0 auto;max-width:880px;font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(21px,2.5vw,28px);line-height:1.45;color:var(--navy)}
+.phil p{color:var(--gold);font-weight:600;font-size:15px;margin:20px 0 0}
+</style>
+<section class="phil"><div class="wrap">
+  <blockquote>"Most leadership training focuses on the job and stops there. We believe leadership starts with people: understanding your own needs and behaviors, and meeting the needs of the people you lead. That work happens from the inside out: in character, in relationships, and in who you become under pressure."</blockquote>
+  <p>Paul Ladd, founder of LADD Academy</p>
+</div></section>
+
+<style>
+.what .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.tile .st{align-self:flex-start;font-size:13px;font-weight:600;border-radius:99px;padding:3px 11px;margin-bottom:12px}
+.st.now{background:#E3EEF2;color:#093446}.st.soon{background:#F6EBD3;color:#6B4F0E}
+.tile h3{font-size:22px;margin-bottom:.35em}
+.tile p{font-size:15.5px;color:var(--soft);margin:0 0 14px}
+.tile a{margin-top:auto;color:var(--navy);font-weight:600;text-decoration:none;border-bottom:2px solid var(--goldb);align-self:flex-start}
+@media(max-width:980px){.what .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.what .grid{grid-template-columns:1fr}}
+</style>
+<section class="what" id="about"><div class="wrap">
+  <p class="eye">What we do</p>
+  <h2>Human development <em class="g">for the whole life.</em></h2>
+  <p class="lead">LADD Academy helps individuals and leaders answer the questions that matter most: Who am I at my best? What do I need? How do the people I lead experience me? Then we give you the tools to act on the answers.</p>
+  <div class="grid">
+    <div class="tile"><span class="st now">Available now</span><h3>Broken at Work</h3><p>A leadership story about repairing trust and rebuilding culture, and the six values that make it possible.</p><a href="/broken-at-work">See the book</a></div>
+    <div class="tile"><span class="st now">Free</span><h3>Find your leadership focus</h3><p>Twelve questions, about three minutes. See your strongest value and the one to practice next.</p><a href="/focus">Start now</a></div>
+    <div class="tile"><span class="st soon">Coming soon</span><h3>CORE Blueprint™</h3><p>A behavioral assessment of your character, your needs, and how you respond under pressure.</p><a href="#soon">Learn more</a></div>
+    <div class="tile"><span class="st soon">Coming soon</span><h3>Crucible™</h3><p>A practice tool for coaches, built to sharpen real coaching skills through practice and feedback.</p><a href="#soon">Learn more</a></div>
+  </div>
+</div></section>
+
+<style>
+.book{background:var(--navy);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.book h2{color:#fff}.book p{color:#D6E0E7}
+.book .photo{border-radius:24px 24px 100px 24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.book .photo img{display:block;width:100%;height:auto}
+.book .eye{color:#E9C77E}
+.book .line{color:#fff;border-color:#fff}
+.gold{background:var(--goldb);border-color:var(--goldb);color:#0B2230}
+@media(max-width:880px){.book .wrap{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="book" id="book"><div class="wrap">
+  <div class="photo"><img alt="Broken at Work paperback on a wooden desk beside an open notebook and a fountain pen" src="/images/desk.jpg"></div>
+  <div>
+    <p class="eye">New from LADD Academy Press</p>
+    <h2>Broken at Work</h2>
+    <p style="font-family:'Playfair Display',serif;font-size:24px;color:#fff;margin:0 0 14px">When leadership breaks, <em style="color:#E9C77E">people do too.</em></p>
+    <p>Ryan Hawke inherits a region where one district runs on quiet fear. This leadership story follows him as he listens, learns and rebuilds a place where good people want to work.</p>
+    <div class="acts"><a class="btn gold" href="/broken-at-work">Read about the book</a><a class="btn line" href="/broken-at-work#buy">Buy on Amazon</a></div>
+    <p style="font-size:15px;margin-top:14px">Paperback $14.99 · Kindle $6.99</p>
+  </div>
+</div></section>
+
+<style>
+.focus .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.card h3{font-size:24px}.card p{margin:.3em 0}
+@media(max-width:880px){.focus .wrap{grid-template-columns:1fr}}
+</style>
+<section class="focus" id="focus"><div class="wrap">
+  <div>
+    <p class="eye">Find your leadership focus</p>
+    <h2>How do people experience <em class="g">your leadership?</em></h2>
+    <p class="lead">Rate how often you did twelve everyday things in the last two weeks. You'll see your strongest value and the one to practice next, with three things to try this week.</p>
+    <div class="acts"><a class="btn solid" href="/focus">Find your leadership focus</a></div>
+    <p style="margin-top:12px;color:var(--soft);font-size:15px">Free · 12 questions · about 3 minutes · laddacademy.com/focus<br>Based on the six values in <em>Broken at Work</em> by Paul Ladd.</p>
+  </div>
+  <div class="card"><h3>What you get</h3><p>Your strongest value and your focus value</p><p>A rating for each of the six values</p><p>Three actions to try this week</p><p>A line from Ryan Hawke about that value</p><p>An optional one-week practice plan by email</p></div>
+</div></section>
+
+<style>
+.soon{background:var(--alt);border-block:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
+.badge{align-self:flex-start;background:#F6EBD3;color:#6B4F0E;font-size:13px;font-weight:600;border-radius:99px;padding:4px 12px;margin-bottom:14px}
+.prod h3{font-size:30px;margin-bottom:.3em}
+.prod .for{color:var(--gold);font-weight:600;margin:0 0 10px}
+.prod p{margin:0 0 12px}
+.dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.dims div{border-top:3px solid var(--goldb);padding-top:8px}
+.dims b{display:block;font-family:"Playfair Display",serif;color:var(--navy);font-size:19px}
+.dims span{font-size:15px;color:var(--soft)}
+.prod .acts{margin-top:auto;padding-top:10px}
+.fw{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px}
+.fw h3{font-size:26px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+<section class="soon" id="soon"><div class="wrap">
+  <p class="eye">Coming soon</p>
+  <h2>What's next at <em class="g">LADD Academy</em></h2>
+  <p class="lead">Two tools are in the works. Join the mailing list and we'll let you know when each one opens.</p>
+  <div class="grid2">
+    <div class="prod">
+      <span class="badge">Coming soon</span>
+      <h3>CORE Blueprint™</h3>
+      <p class="for">A behavioral assessment</p>
+      <p>Built around four dimensions that shape everything you do: at your best, under pressure, and in the relationships that matter most.</p>
+      <div class="dims"><div><b>Character</b><span>Who you are when no one is watching</span></div><div><b>Orbit</b><span>The world you create around you</span></div><div><b>Roots</b><span>What you need to grow</span></div><div><b>Edge</b><span>Who you become under pressure</span></div></div>
+      <div class="acts"><a class="btn line" href="#join" data-interest="core">Coming soon. Join the mailing list.</a></div>
+    </div>
+    <div class="prod">
+      <span class="badge">Coming soon</span>
+      <h3>Crucible™</h3>
+      <p class="for">A practice tool for coaches</p>
+      <p>Built for coaches who want to sharpen their skills between real sessions. Practice with AI practice clients, get feedback on your session transcripts, and see how an experienced coach handles the same moments.</p>
+      <div class="acts"><a class="btn line" href="#join" data-interest="crucible">Coming soon. Join the mailing list.</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.founder .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start}
+.founder blockquote{margin:22px 0;padding-left:20px;border-left:4px solid var(--goldb);font-family:"Playfair Display",serif;font-style:italic;font-size:23px;line-height:1.4;color:var(--navy)}
+.facts{display:grid;gap:12px}
+@media(min-width:881px){.facts{margin-top:calc(15px * 1.65 + 14px)}}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fact b{display:block;color:var(--navy);font-size:17px}
+.fact span{color:var(--soft);font-size:15.5px}
+.sig{color:var(--gold);font-weight:600;font-size:15px;margin-top:18px}
+@media(max-width:880px){.founder .wrap{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="founder" id="founder"><div class="wrap">
+  <div>
+    <p class="eye">About the founder</p>
+    <h2>Paul Ladd</h2>
+    <p class="lead" style="color:var(--ink)">For over thirty years, I've worked with people and watched what happens when the human side of leadership gets lost: good people becoming smaller versions of themselves under leaders who never understood how their own needs and behaviors affected everyone around them.</p>
+    <blockquote>"I've also seen what happens when people understand themselves, find their voice, and begin leading from a place of authenticity. The difference can be extraordinary."</blockquote>
+    <p class="lead" style="color:var(--ink)">That is where LADD Academy began: the belief that leadership is deeply human, and lasting change starts with understanding the person looking back at you in the mirror.</p>
+    <p class="lead" style="color:var(--ink)">Everything LADD Academy builds comes from that experience. Each tool is developed by a practitioner, grounded in behavioral science, and honest about what it can and can't do.</p>
+    <p class="sig">Paul Ladd · Founder</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Military veteran</b><span>Retired U.S. Army veteran, leading soldiers at home and on deployment.</span></div>
+    <div class="fact"><b>Workplace leader</b><span>More than 30 years leading and observing workplace culture in government, military and private sector settings.</span></div>
+    <div class="fact"><b>Certified coach</b><span>Certified coach since 2017.</span></div>
+    <div class="fact"><b>Author</b><span><em>Broken at Work</em> (LADD Academy Press, 2026).</span></div>
+    <div class="fact"><b>Founder</b><span>LADD Academy, a veteran-owned human development company in Connecticut.</span></div>
+  </div>
+</div></section>
+
+<style>
+.join{background:var(--navy);color:#fff}
+.join h2{color:#fff}.join p{color:#D6E0E7;max-width:38em}
+.form{max-width:820px;margin-top:22px}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px}
+.form input[type=text],.form input[type=email]{font:16px Inter,sans-serif;padding:13px 16px;min-height:50px;border-radius:8px;border:0;width:100%}
+.picks{display:flex;gap:10px 22px;flex-wrap:wrap;margin:16px 0 0;padding:0;border:0}
+.picks legend{color:#E9C77E;font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.picks label{display:flex;gap:8px;align-items:center;min-height:40px;color:#fff;font-size:16px;cursor:pointer}
+.picks input{width:20px;height:20px;accent-color:#C8962E}
+.ok{color:#E9C77E;font-weight:600}
+@media(max-width:640px){.row3{grid-template-columns:1fr}}
+</style>
+<section class="join" id="join"><div class="wrap">
+  <p class="eye" style="color:#E9C77E">Stay connected</p>
+  <h2>Your next step starts with one question: <em style="color:#E9C77E">who are you when life presses in?</em></h2>
+  <p>Join the LADD Academy mailing list for leadership ideas, news about the book, and the first word on new programs, research and resources.</p>
+  <form class="form" id="form" style="position:relative"><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="row3"><input type="text" id="fname" placeholder="First name" autocomplete="given-name" required><input type="email" id="femail" placeholder="Email address" autocomplete="email" required><button class="btn gold" type="submit">Join the list</button></div>
+    <fieldset class="picks"><legend>Also tell me when these open (optional):</legend>
+      <label><input type="checkbox" id="i-core"> CORE Blueprint</label>
+      <label><input type="checkbox" id="i-crucible"> Crucible</label>
+    </fieldset>
+  </form>
+  <p class="ok" id="ok" aria-live="polite"></p>
+  <p style="font-size:13px;color:#A9BAC7">No spam. We never sell your information. Unsubscribe anytime.</p>
+</div></section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.cform{display:grid;gap:12px}
+.cform label{font-weight:600;font-size:15px;color:var(--navy)}
+.cform textarea{min-height:140px;resize:vertical}
+.cform input,.cform textarea{font:16px Inter,sans-serif;padding:13px 16px;border-radius:8px;border:1px solid #CFC5B6;background:#fff;width:100%}
+@media(max-width:880px){.contact .wrap{grid-template-columns:1fr;gap:24px}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <p class="eye">Contact</p>
+    <h2>Get in touch</h2>
+    <p class="lead">Questions about the book, the coming tools, or anything else? Send a note and Paul will reply by email.</p>
+  </div>
+  <form class="cform" id="cform" style="position:relative"><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div><label for="cname">Name</label><input id="cname" autocomplete="name" required></div>
+    <div><label for="cemail">Email</label><input id="cemail" type="email" autocomplete="email" required></div>
+    <div><label for="cmsg">Message</label><textarea id="cmsg" required></textarea></div>
+    <div><button class="btn solid" type="submit">Send message</button> <span id="cok" style="color:var(--gold);font-weight:600;margin-left:10px" aria-live="polite"></span></div>
+  </form>
+</div></section>
+
+<style>
+footer{background:#06222F;color:#C9D5DE;font-size:15px;padding-block:44px 30px}
+footer .top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid #1F3E4E;padding-bottom:24px;margin-bottom:20px}
+footer .lg{font-family:"Playfair Display",serif;font-size:22px;color:#fff;font-weight:700}
+footer a{color:#E9C77E;text-decoration:none;margin-right:18px}
+.notes{background:#fff;border-top:1px solid var(--line);padding-block:28px;font-size:15px}
+</style>
+<footer><div class="wrap">
+  <div class="top"><div><div class="lg" style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 100 100" fill="none" aria-hidden="true" style="flex:none"><path d="M 50 3 C 50 3 12 16 7 19 L 7 52 C 7 76 30 91 50 97 C 70 91 93 76 93 52 L 93 19 C 88 16 50 3 50 3 Z" fill="#FFFFFF"/><line x1="50" y1="22" x2="50" y2="82" stroke="#C8962E" stroke-width="2.2" stroke-linecap="round"/><path d="M 50 14 L 44 26 L 50 22 L 56 26 Z" fill="#C8962E"/><line x1="36" y1="40" x2="64" y2="40" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/><line x1="40" y1="53" x2="60" y2="53" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/><line x1="44" y1="66" x2="56" y2="66" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/></svg>LADD Academy</div><div>Building leaders from the inside out · Veteran-owned · Connecticut</div></div><div><a href="/broken-at-work">Broken at Work</a><a href="/focus">Find your focus</a><a href="#contact">Contact</a></div></div>
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© 2026 LADD Academy LLC. All rights reserved.</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a></span></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+document.addEventListener("click",e=>{const a=e.target.closest("[data-interest]");if(a){const c=$("i-"+a.dataset.interest);if(c)c.checked=true;}});
+async function post(url,body){
+  try{const r=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));return r.ok&&d.ok?{ok:true}:{ok:false,error:d.error||"Something went wrong. Please try again."};}
+  catch(err){return{ok:false,error:"We couldn't reach the server. Please check your connection and try again."};}
+}
+$("form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]");b.disabled=true;$("ok").textContent="Saving...";
+  const r=await post("/api/subscribe",{firstName:$("fname").value,email:$("femail").value,source:"home",interests:{core:$("i-core").checked,crucible:$("i-crucible").checked},company:f.company.value});
+  b.disabled=false;$("ok").textContent=r.ok?"Thanks, "+$("fname").value.trim().split(" ")[0]+". You're on the list.":r.error;if(r.ok)f.reset();});
+try{history.scrollRestoration="manual";}catch(err){}
+addEventListener("load",()=>setTimeout(()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else scrollTo(0,0);},0));
+$("cform").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]");b.disabled=true;$("cok").textContent="Sending...";
+  const r=await post("/api/contact",{name:$("cname").value,email:$("cemail").value,message:$("cmsg").value,company:f.company.value});
+  b.disabled=false;$("cok").textContent=r.ok?"Thank you. Your message is on its way to Paul.":r.error;if(r.ok)f.reset();});
+}
+</script>
+</body>
 </html>

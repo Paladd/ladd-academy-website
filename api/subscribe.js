@@ -1,17 +1,29 @@
 // Vercel serverless function: adds a sign-up to a Brevo list.
-// Environment variables (set in Vercel > Project > Settings > Environment Variables):
-//   BREVO_API_KEY          required, never commit it
+// Environment variables (Vercel > Project > Settings > Environment Variables):
+//   BREVO_API_KEY   required, never commit it
 // Brevo list numbers are not secret, so they live here. A Vercel variable of the
 // same name, if set, overrides the number below.
-//   BREVO_LIST_ID          home page sign-up       (Brevo list 2, "Your first list")
-//   BREVO_CEMENT_LIST_ID   CEMENT self-check       (Brevo list 5)
+//   BREVO_LIST_ID          home page sign-up       (Brevo list 2)
+//   BREVO_CEMENT_LIST_ID   leadership focus check  (Brevo list 5)
+// Optional Brevo contact attributes (created in Brevo > Contacts > Settings):
+//   FOCUS_VALUE (text), WANTS_CORE (boolean), WANTS_CRUCIBLE (boolean)
+// If they don't exist yet, the contact is still saved without them.
 
 const LISTS = {
   home:   { env: "BREVO_LIST_ID",        fallback: 2 },
   cement: { env: "BREVO_CEMENT_LIST_ID", fallback: 5 },
 };
 
+const VALUES = ["Compassion", "Empathy", "Morality", "Enlightenment", "Nobility", "Trust"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+async function addContact(apiKey, payload) {
+  return fetch("https://api.brevo.com/v3/contacts", {
+    method: "POST",
+    headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -43,23 +55,28 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, error: "Sign-up is not available right now. Please try again later." });
   }
 
+  // Extra details: only set what the person chose, so an earlier "yes" is never erased.
+  const extra = {};
+  const focus = String(body.focus || "");
+  if (VALUES.includes(focus)) extra.FOCUS_VALUE = focus;
+  if (body.interests && body.interests.core === true) extra.WANTS_CORE = true;
+  if (body.interests && body.interests.crucible === true) extra.WANTS_CRUCIBLE = true;
+
+  const base = { email, listIds: [listId], updateEnabled: true }; // existing contacts are added to the list
   try {
-    const r = await fetch("https://api.brevo.com/v3/contacts", {
-      method: "POST",
-      headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({
-        email,
-        attributes: { FIRSTNAME: firstName },
-        listIds: [listId],
-        updateEnabled: true, // existing contacts are added to the list instead of failing
-      }),
-    });
+    let r = await addContact(apiKey, { ...base, attributes: { FIRSTNAME: firstName, ...extra } });
+
+    // If Brevo rejects the extra details (for example, the attributes don't exist yet),
+    // save the contact anyway with just the name.
+    if (r.status === 400 && Object.keys(extra).length) {
+      console.warn("Brevo rejected extra attributes, retrying without them:", await r.text());
+      r = await addContact(apiKey, { ...base, attributes: { FIRSTNAME: firstName } });
+    }
 
     if (r.status === 201 || r.status === 204) {
       return res.status(200).json({ ok: true });
     }
-    const detail = await r.text();
-    console.error("Brevo error", r.status, detail);
+    console.error("Brevo error", r.status, await r.text());
     return res.status(502).json({ ok: false, error: "We couldn't save your sign-up. Please try again." });
   } catch (err) {
     console.error("Brevo request failed", err);
