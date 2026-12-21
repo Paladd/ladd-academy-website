@@ -34,6 +34,11 @@ input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0;flex:none;a
 button{font:inherit;font-weight:600;line-height:1.2;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--link);background:transparent;color:var(--link);cursor:pointer}
 button.p{background:var(--blue);border-color:var(--blue);color:#fff}
 #share[hidden]+#pdf{background:var(--blue);border-color:var(--blue);color:#fff}
+.pick{position:relative}.pick>.dd{display:none;position:absolute;top:1px;right:1px;width:44px;min-height:0;height:42px;padding:0;border:0;color:var(--soft);font-size:18px}
+.ros .pick>.dd{display:block}.ros .pick>input,.ros .pick>textarea{padding-right:46px}
+.menu{position:absolute;z-index:9;left:0;right:0;top:calc(100% + 2px);max-height:264px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--field);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px #0006}
+.menu div{padding:11px 12px;border-bottom:1px solid var(--rule);cursor:pointer}.menu div.on,.menu div:hover{background:var(--blue);color:#fff}
+#mem .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 button.x{padding:0;width:44px;border-color:var(--rule);color:var(--soft);font-size:20px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btns.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
@@ -48,7 +53,7 @@ html:not(.on) main,html:not(.on) #bar,html:not(.on) header p,html.on #dead{displ
  body.pv #form{display:none}body.pv #out{display:block}
  #bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:700px){.g{grid-template-columns:minmax(0,1fr)}
- .off{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin-bottom:14px}.off>label:first-child{grid-area:1/1}.off>.ck{grid-area:1/2;min-height:40px}.off>input{grid-area:2/1/3/3}
+ .off{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin-bottom:14px}.off>label:first-child{grid-area:1/1}.off>.ck{grid-area:1/2;min-height:40px}.off>.pick{grid-area:2/1/3/3}
  .btns.two{grid-template-columns:minmax(0,1fr)}.btns.two button{min-height:50px}}
 @page{size:letter;margin:.6in .75in}
 @media print{:root{color-scheme:light}body{background:#fff}header,main,#bar,#lim,#dead{display:none!important}#print{display:block}#print li,#print tr,#print .end{break-inside:avoid}#print h2{break-after:avoid}}
@@ -57,6 +62,7 @@ html:not(.on) main,html:not(.on) #bar,html:not(.on) header p,html.on #dead{displ
 <div id="dead"><h2>This preview can’t run the form</h2><p>File previews on a phone can turn off the parts that make the form work.</p><p>Open the form from its web link in Safari or Chrome. On a computer, download the file and open it in your web browser.</p></div>
 <p id="lim" hidden></p>
 <main><form id="form" autocomplete="off">
+<section id="mem" hidden><h2>Member list</h2><div id="locked"><p class="hint">Enter the lodge passcode to pick names from a list. You only do this once on this phone or computer. Without it, you can still type the names.</p><label for="code">Lodge passcode</label><div class="row2"><input id="code" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"><button type="button" id="unlock">Unlock</button></div></div><p id="mmsg" role="status" style="margin:10px 0"></p><button type="button" id="forget" hidden>Remove the list from this device</button></section>
 <section><h2>Meeting</h2><div class="g"><div><label for="date">Meeting date</label><input type="date" id="date"></div><div><label for="att">Attendance</label><input id="att" inputmode="numeric"></div>
 <div><label for="opened">Time opened</label><input type="time" id="opened"></div><div><label for="degree">Degree opened on</label><select id="degree"><option value=""></option><option>Entered Apprentice</option><option>Fellow Craft</option><option>Master Mason</option></select></div></div>
 <label class="ck"><input type="checkbox" id="annual">This is the annual meeting</label></section>
@@ -507,7 +513,7 @@ function model(){
  const old=L('old');if(v.prev)old.unshift(['','A motion to accept the minutes of '+D(v.prev)]);
  const nb=L('nb');if(S.annual)ANN.forEach((f,i)=>S.ann[i]&&nb.push(['',f(v.date.slice(0,4))]));
  const ev=S.ev.filter(e=>T(e.what)||e.d).map(e=>{const w=[e.din&&'dinner '+H(e.din),e.gav&&'gavel '+H(e.gav)].filter(Boolean).join(', '),t=[T(e.what),w].filter(Boolean).join(' – ');return[D(e.d),t]}).filter(e=>e[0]||e[1]);
- const end=[];if(v.gby||v.gm)end.push(v.gby?dot(v.gby+' conveyed the warm fraternal greetings of '+(v.gm?'MWGM '+v.gm:'the Grand Master')):'The warm fraternal greetings of MWGM '+v.gm+' were conveyed.');
+ const end=[];if(v.gby)end.push(dot(v.gby+' conveyed the warm fraternal greetings of '+(v.gm?'MWGM '+v.gm:'the Grand Master')));
  if(v.closed)end.push('There being no further business to attend to, the Master closed Oxoboxo Lodge in due form at '+H(v.closed)+'.');
  if(v.opened==OPEN&&!(v.date||v.att||v.degree||v.remarks||v.guest||v.others||old.length||nb.length||ev.length||end.length||L('sick').length||L('bills').length||S.off.some(o=>T(o.n))||v.sec))open.length=0;
  return{date:D(v.date,1),att:v.att,off:S.off.map((o,i)=>[OFF[i]+(o.pt?' PT':''),T(o.n)]).filter(o=>o[1]),open:open.join(' '),
@@ -549,6 +555,37 @@ function makePDF(m){
  return d}
 const fname=()=>'Oxoboxo Minutes'+(S.v.date?' '+S.v.date:'')+'.pdf';
 
+/* Member list scrambling. AES-GCM with a key made from the passcode (PBKDF2). Runs only on this device. */
+const ROSTER='/oxoboxo-minutes/roster.txt',ITER=600000;
+const b64=u=>{let s='';new Uint8Array(u).forEach(b=>s+=String.fromCharCode(b));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norm=p=>p.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const mkKey=async(p,salt)=>new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:ITER},await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(p)),'PBKDF2',false,['deriveBits']),256));
+const aes=(k,u)=>crypto.subtle.importKey('raw',k,'AES-GCM',false,[u]);
+const seal=async(o,k,salt)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return['OXO1',b64(salt),b64(iv),b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(k,'encrypt'),new TextEncoder().encode(JSON.stringify(o))))].join('.')};
+const openBox=async(t,k)=>{const[,,iv,d]=t.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(iv)},await aes(k,'decrypt'),un(d))))};
+const getBox=async()=>{try{const r=await fetch(ROSTER,{cache:'no-cache'}),t=(await r.text()).trim();return r.ok&&/^OXO1(\.[A-Za-z0-9+\/=]+){3}$/.test(t)?t:''}catch(e){return''}};
+
+/* Pull-downs. They appear only once the member list is unlocked. */
+const KK='oxoboxo-members-key';let roster=null,box='',menu=null;
+const last=n=>n.replace(/,?\s+(jr|sr|ii|iii|iv)\.?$/i,'').split(' ').pop().toLowerCase();
+const shut=()=>{if(menu){menu.el.remove();menu.f.setAttribute('aria-expanded','false');menu=null}};
+function pick(f,o={}){const w=document.createElement('div');w.className='pick';f.replaceWith(w);const b=document.createElement('button');b.type='button';b.className='dd';b.textContent='▾';b.setAttribute('aria-label','Choose from the member list');w.append(f,b);
+ let typed=false;const take=t=>{const v=f.value.trim();f.value=o.many&&v?(typed?v.replace(/[^,;]*$/,''):v).replace(/[\s,;]*$/,'')+(typed&&!/[,;]/.test(v)?'':', ')+t:t;typed=false;shut();f.dispatchEvent(new Event('input',{bubbles:true}));shut()};
+ const open=q=>{shut();if(!roster)return;q=q.toLowerCase().trim();const all=[...(o.vacant?['Vacant']:[]),...roster.members],l=q?all.filter(n=>n.toLowerCase().includes(q)):all;if(!l.length)return;
+  const el=document.createElement('div');el.className='menu';el.setAttribute('role','listbox');l.forEach(n=>{const d=document.createElement('div');d.setAttribute('role','option');d.textContent=n;d.onclick=()=>take(n);el.append(d)});el.onmousedown=e=>e.preventDefault();
+  w.append(el);menu={el,f,w,i:-1};f.setAttribute('aria-expanded','true')};
+ f.setAttribute('role','combobox');f.setAttribute('aria-expanded','false');f.addEventListener('input',e=>{if(e.isTrusted){typed=!!f.value;open(o.many?f.value.split(/[,;]/).pop():f.value)}});
+ b.onclick=()=>menu&&menu.f==f?shut():open('');f.addEventListener('focus',()=>{if(!f.value)open('')});
+ f.addEventListener('keydown',e=>{if(!menu||menu.f!=f)return;const k=[...menu.el.children];if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();menu.i=(menu.i+(e.key=='ArrowDown'?1:-1)+k.length)%k.length;k.forEach((d,i)=>d.classList.toggle('on',i==menu.i));k[menu.i].scrollIntoView({block:'nearest'})}else if(e.key=='Enter'&&menu.i>=0){e.preventDefault();k[menu.i].click()}else if(e.key=='Escape'||e.key=='Tab')shut()})}
+document.addEventListener('pointerdown',e=>{if(menu&&!menu.w.contains(e.target))shut()});
+/* The Secretary's name follows into "Submitted by" until someone types a different one. */
+function secName(was,now){const c=S.v.sec||'';if(!c||c==was){S.v.sec=now=='Vacant'?'':now;$('sec').value=S.v.sec}}
+function usual(all){if(!roster)return;const o=roster.officers||[];if(all||!S.off.some(x=>x.n)){S.off.forEach((x,i)=>{if(o[i]){const w=x.n;x.n=o[i];if(i==6){if(all)S.v.sec='';secName(w,o[i])}}})}if(roster.gm&&(all||!S.v.gm))S.v.gm=roster.gm}
+function using(r){roster=r;r.members.sort((a,b)=>last(a).localeCompare(last(b))||a.localeCompare(b));document.documentElement.classList.add('ros');$('locked').hidden=true;$('forget').hidden=false;$('mmsg').textContent='The member list is on. Tap ▾ beside a name field to choose, or type part of a name.';usual();draw();save()}
+$('unlock').onclick=async()=>{const m=$('mmsg');if(!norm($('code').value))return;m.textContent='Checking…';$('unlock').disabled=true;try{const k=await mkKey($('code').value,un(box.split('.')[1])),r=await openBox(box,k);try{localStorage.setItem(KK,b64(k))}catch(e){}$('code').value='';using(r)}catch(e){m.textContent='That passcode did not work. Check the spelling and try again.'}$('unlock').disabled=false};
+$('code').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('unlock').click()}};
+$('forget').onclick=()=>{try{localStorage.removeItem(KK)}catch(e){}roster=null;shut();document.documentElement.classList.remove('ros');$('locked').hidden=false;$('forget').hidden=true;$('mmsg').textContent='The list was removed from this device. Names already in the form stay.'};
+
 /* Form drawing */
 const grow=t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+2+'px'};
 function list(k,focus){const b=document.querySelector(`[data-list=${k}]`);
@@ -565,7 +602,7 @@ function draw(){
  IDS.forEach(i=>{const n=$(i);n.value=S.v[i]||'';if(n.tagName=='TEXTAREA')grow(n);n.oninput=()=>{S.v[i]=n.value;if(n.tagName=='TEXTAREA')grow(n);save()}});
  ['annual','hand'].forEach(i=>{$(i).checked=S[i];$(i).onchange=()=>{S[i]=$(i).checked;$('annualbox').hidden=!S.annual;save()}});$('annualbox').hidden=!S.annual;
  $('officers').innerHTML=OFF.map((o,i)=>`<div class="off"><label for="o${i}">${o}</label><input id="o${i}"><label class="ck"><input type="checkbox" id="p${i}" aria-label="${o} pro tem">PT</label></div>`).join('');
- S.off.forEach((o,i)=>{$('o'+i).value=o.n;$('p'+i).checked=o.pt;$('o'+i).oninput=e=>{o.n=e.target.value;save()};$('p'+i).onchange=e=>{o.pt=e.target.checked;save()}});
+ S.off.forEach((o,i)=>{$('o'+i).value=o.n;$('p'+i).checked=o.pt;pick($('o'+i),{vacant:true});$('o'+i).oninput=e=>{if(i==6)secName(o.n,e.target.value);o.n=e.target.value;save()};$('p'+i).onchange=e=>{o.pt=e.target.checked;save()}});
  $('annuals').innerHTML=ANN.map((f,i)=>`<label class="ck"><input type="checkbox" id="a${i}">${f('')}</label>`).join('');
  ANN.forEach((f,i)=>{$('a'+i).checked=S.ann[i];$('a'+i).onchange=e=>{S.ann[i]=e.target.checked;save()}});
  Object.keys(LISTS).forEach(k=>list(k));events();show()}
@@ -599,9 +636,11 @@ $('copy').onclick=async()=>{if(stop())return;const m=model(),h=html(m,1),p=plain
  say(ok?'Copied. Paste it into the body of your email.':'Copying was blocked. Select the minutes below and copy them.')};
 $('addev').onclick=()=>{S.ev.push(EV());events();save();$('w'+(S.ev.length-1)).focus()};
 $('new').onclick=()=>{$('sure').hidden=false};$('no').onclick=()=>{$('sure').hidden=true};
-$('yes').onclick=()=>{const o=S;S=blank();S.off=o.off.map(x=>({n:x.n,pt:false}));S.v={gm:o.v.gm,sec:o.v.sec,opened:OPEN};S.hand=o.hand;$('sure').hidden=true;draw();save();scrollTo(0,0)};
+$('yes').onclick=()=>{const o=S;S=blank();S.off=o.off.map(x=>({n:x.n,pt:false}));S.v={gm:o.v.gm,sec:o.v.sec,opened:OPEN};S.hand=o.hand;usual(true);$('sure').hidden=true;draw();save();scrollTo(0,0)};
 $('bprev').onclick=()=>{document.body.classList.add('pv');$('bprev').textContent='Email or print';show();scrollTo(0,0)};
 $('bedit').onclick=()=>{document.body.classList.remove('pv');$('bprev').textContent='Preview';document.querySelectorAll('textarea').forEach(grow);scrollTo(0,0)};
 $('form').onsubmit=e=>e.preventDefault();addEventListener('resize',()=>{document.querySelectorAll('textarea').forEach(grow);show()});
+['guest','gby','sec'].forEach(i=>pick($(i)));pick($('others'),{many:true});
 document.documentElement.classList.add('on');draw();save();
+getBox().then(async t=>{box=t;if(!t||!self.crypto||!crypto.subtle)return;$('mem').hidden=false;let k;try{k=localStorage.getItem(KK)}catch(e){}if(k)try{using(await openBox(t,un(k)))}catch(e){$('mmsg').textContent='The member list has a new passcode. Enter it to use the updated list.'}});
 }</script></body></html>
