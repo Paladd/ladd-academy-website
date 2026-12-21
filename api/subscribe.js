@@ -4,7 +4,7 @@
 // Brevo list numbers are not secret, so they live here. A Vercel variable of the
 // same name, if set, overrides the number below.
 //   BREVO_LIST_ID          home page sign-up       (Brevo list 2)
-//   BREVO_CEMENT_LIST_ID   leadership focus check  (Brevo list 5)
+//   BREVO_CEMENT_LIST_ID   Leadership Values Snapshot  (Brevo list 5)
 // Optional Brevo contact attributes (created in Brevo > Contacts > Settings):
 //   FOCUS_VALUE (text), WANTS_CORE (boolean), WANTS_CRUCIBLE (boolean)
 // If they don't exist yet, the contact is still saved without them.
