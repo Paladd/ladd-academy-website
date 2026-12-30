@@ -111,6 +111,9 @@ body.focus .nav{border-bottom:0}
 .quote blockquote{margin:0;font-family:"Playfair Display",serif;font-size:clamp(20px,2.4vw,24px);line-height:1.35;color:var(--navy);font-style:italic}
 .quote figcaption{margin-top:10px;font-size:14px;color:var(--gold);font-weight:600}
 .scene{border:1px dashed var(--soft);border-radius:10px;padding:12px 16px;color:var(--soft);font-style:italic;background:#fff}
+.legend{max-width:640px;margin:26px auto 6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.55}
+.legend p{margin:4px 0}.legend .lgh{font-weight:700;color:var(--navy);margin-bottom:6px}
+.sumnote{font-size:16px;line-height:1.55;color:var(--soft);max-width:36em;margin:12px auto 0}
 .askq{margin:18px 0 0;font-size:17px;line-height:1.55}
 .ask{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:26px}
 @media(max-width:760px){.pair,.duo{grid-template-columns:1fr}.row{grid-template-columns:7em minmax(0,1fr) 3em}}
@@ -121,9 +124,10 @@ body.focus .nav{border-bottom:0}
     <p class="sums"><span id="sumS">Your strongest value: </span><strong id="strong"></strong></p>
     <p class="sumf"><span id="sumF">Your focus this week: </span><strong id="focus"></strong></p>
     <div id="tie"></div>
+    <p class="sumnote" id="sumNote"></p>
   </div>
+  <div class="legend"><p class="lgh">How to read the circle</p><p><strong>Inner wedges:</strong> the score for each value, from 2 (never) to 10 (always). Tap a wedge to see that value below.</p><p><strong>Gold outer ring:</strong> what people experience at work when that value is missing.</p></div>
   <div class="wheel resw" id="wheelRes"></div>
-  <p class="cap">Each value shows a score out of 10. Tap one to see it here. The gold outer ring shows what tends to happen when that value breaks.</p>
   <div class="detail" id="detail"></div>
   <div class="ask"><button class="btn line" data-act="retake">Retake the snapshot</button><span>Ask someone you work with to take it too, then compare what you each see. Send them <strong>laddacademy.com/focus</strong></span><button class="btn line" id="copy">Copy the link</button><span id="copied" aria-live="polite"></span></div>
   <p style="color:var(--soft);font-size:14px;margin-top:22px">This snapshot is for your own reflection. It is not a formal evaluation.</p>
@@ -229,8 +233,13 @@ function results(){
   const E=st.p==="E";$("sumS").textContent=E?"Strongest in the leadership you experience: ":"Your strongest value: ";$("sumF").textContent=E?"Your focus this week: ":"Your focus this week: ";$("strong").textContent=hi===lo?"all six are even":tops.map(k=>V[k].name).join(" and ");
   $("focus").textContent=f?V[f].name:"choose one below";
   $("tie").innerHTML=lows.length>1?'<div class="tie">'+(hi===lo?'Your ratings are the same for all six values.':'These values tied for lowest.')+' Pick one to practice:<br>'+lows.map(k=>'<button type="button" class="btn line" style="min-height:40px;margin:8px 4px 0" data-pick="'+k+'">'+V[k].name+'</button>').join('')+'</div>':'';
+  const word=n=>n>=9?"almost always":n>=7?"often":n>=5?"sometimes":"rarely";
+  $("sumNote").textContent=(hi===lo?"Your scores came out even, so pick the value you most want to work on.":
+    lo>=8?(E?"The scores are high across all six values. Your focus is the one with the most room to grow, even though it is still high.":"Your scores are high across all six values. Your focus is the one with the most room to grow, even though it is still high."):
+    lo<=4?(E?"Your focus is the value that came out lowest in the leadership you experience. A low score points to where people around you may need it most.":"Your focus is the value that came out lowest. A low score points to where the people you lead may need it most."):
+    (E?"Your focus is the value that came out lowest in the leadership you experience.":"Your focus is the value that came out lowest for you."))+" Each score comes from two statements, from 2 (never) to 10 (always).";
   $("wheelRes").innerHTML=wheel(v,true,sc);
-  $("detail").innerHTML=v?'<span class="score">'+(v===f?'Your focus · ':'')+(E?'Leadership you experience: ':'Your score: ')+sc[v]+' out of 10</span><h3>'+V[v].name+'</h3><p class="tag">'+V[v].tag+'</p><div class="breaks"><strong>When it breaks:</strong> '+V[v].brkL+'</div><h4 style="margin:0 0 4px;color:var(--navy)">Try this week</h4><ul>'+(E?V[v].triesE:V[v].triesL).map(t=>'<li>'+t+'</li>').join('')+'</ul><figure class="quote"><p class="qset">'+QT[v].set+'</p><blockquote>\u201c'+QT[v].q+'\u201d</blockquote><figcaption>Ryan Hawke, <em>Broken at Work</em>, Chapter '+QT[v].ch+'</figcaption></figure><p class="askq"><strong>'+(E?'A question for you this week:':'Ryan\u2019s question for this week:')+'</strong> '+(E?QT[v].askE:QT[v].askL)+'</p>'+(f&&v!==f?'<p style="margin-top:16px"><button class="btn line" data-view="'+f+'">Back to my focus: '+V[f].name+'</button></p>':''):'';
+  $("detail").innerHTML=v?'<span class="score">'+(v===f?'Your focus · ':'')+(E?'Leadership you experience: ':'Your score: ')+sc[v]+' out of 10 ('+word(sc[v])+')</span><h3>'+V[v].name+'</h3><p class="tag">'+V[v].tag+'</p><div class="breaks"><strong>When it breaks:</strong> '+V[v].brkL+'</div><h4 style="margin:0 0 4px;color:var(--navy)">Try this week</h4><ul>'+(E?V[v].triesE:V[v].triesL).map(t=>'<li>'+t+'</li>').join('')+'</ul><figure class="quote"><p class="qset">'+QT[v].set+'</p><blockquote>\u201c'+QT[v].q+'\u201d</blockquote><figcaption>Ryan Hawke, <em>Broken at Work</em>, Chapter '+QT[v].ch+'</figcaption></figure><p class="askq"><strong>'+(E?'A question for you this week:':'Ryan\u2019s question for this week:')+'</strong> '+(E?QT[v].askE:QT[v].askL)+'</p>'+(f&&v!==f?'<p style="margin-top:16px"><button class="btn line" data-view="'+f+'">Back to my focus: '+V[f].name+'</button></p>':''):'';
 }
 
 document.addEventListener("click",e=>{
