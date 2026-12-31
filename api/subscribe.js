@@ -7,6 +7,7 @@
 //   BREVO_CEMENT_LIST_ID   Leadership Values Snapshot  (Brevo list 5)
 // Optional Brevo contact attributes (created in Brevo > Contacts > Settings):
 //   FOCUS_VALUE (text), SNAPSHOT_PATH (text: Leader or Employee),
+//   FOCUS_BAND (text: High, Middle, Mixed or Low),
 //   WANTS_CORE (boolean), WANTS_CRUCIBLE (boolean)
 // If they don't exist yet, the contact is still saved without them.
 
@@ -62,6 +63,8 @@ export default async function handler(req, res) {
   if (VALUES.includes(focus)) extra.FOCUS_VALUE = focus;
   const path = String(body.path || "");
   if (path === "Leader" || path === "Employee") extra.SNAPSHOT_PATH = path;
+  const fband = String(body.band || "");
+  if (["High", "Middle", "Mixed", "Low"].includes(fband)) extra.FOCUS_BAND = fband;
   if (body.interests && body.interests.core === true) extra.WANTS_CORE = true;
   if (body.interests && body.interests.crucible === true) extra.WANTS_CRUCIBLE = true;
 
