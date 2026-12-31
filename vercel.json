@@ -2,7 +2,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/" }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/book", "destination": "/broken-at-work", "permanent": false },
+    { "source": "/cement", "destination": "/focus", "permanent": false }
   ]
 }
