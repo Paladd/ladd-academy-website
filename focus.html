@@ -50,7 +50,7 @@ body.focus .nav{border-bottom:0}
 </style>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true" style="flex:none"><path d="M 50 3 C 50 3 12 16 7 19 L 7 52 C 7 76 30 91 50 97 C 70 91 93 76 93 52 L 93 19 C 88 16 50 3 50 3 Z" fill="#093446"/><line x1="50" y1="22" x2="50" y2="82" stroke="#C8962E" stroke-width="2.2" stroke-linecap="round"/><path d="M 50 14 L 44 26 L 50 22 L 56 26 Z" fill="#C8962E"/><line x1="36" y1="40" x2="64" y2="40" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/><line x1="40" y1="53" x2="60" y2="53" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/><line x1="44" y1="66" x2="56" y2="66" stroke="#C8962E" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/></svg><span>LADD Academy<small>Est. 2026</small></span></a>
-  <nav class="links"><a href="/broken-at-work">About the book</a></nav>
+  <nav class="links"><a href="/broken-at-work"><em>Broken at Work</em></a></nav>
 </div></header>
 <main id="vCheck">
 <style>
@@ -74,7 +74,7 @@ body.focus .nav{border-bottom:0}
 .intro h1{font-size:clamp(40px,5.5vw,62px)}
 .intro ul{padding-left:1.1em}
 </style>
-<section class="step"><div class="wrap"><a class="back" href="/broken-at-work">&larr; About the book</a><div class="stage" id="stage"></div></div></section>
+<section class="step"><div class="wrap"><a class="back" href="/broken-at-work">&larr; About <em>Broken at Work</em></a><div class="stage" id="stage"></div></div></section>
 <style>
 .res{background:var(--alt);padding-top:28px}
 .sum{background:#fff;border:2px solid var(--goldb);border-radius:16px;padding:18px 22px;max-width:560px;margin:0 auto 20px;text-align:center}
@@ -116,6 +116,9 @@ body.focus .nav{border-bottom:0}
 .msg.hi{background:#EEF6F0;border-left:4px solid #2F7A4D}.msg.mid,.msg.mix{background:#FBF6EA;border-left:4px solid #C8962E}.msg.lo{background:#F4F1F8;border-left:4px solid #6B5B95}
 .why{font-size:16px;line-height:1.55;margin:0 0 14px}
 .ans.na{border-style:dashed}
+.bookcard{display:flex;gap:16px;align-items:center;margin-top:26px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;max-width:560px}
+.bookcard img{width:88px;height:auto;flex:none}.bookcard span{font-size:16px;line-height:1.5}.bookcard .see{color:var(--gold);font-weight:700}
+.bookcard:hover{border-color:var(--gold)}
 .saveit{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .saveit span{color:var(--soft);font-size:16px;flex:1 1 260px}
 #printSheet{display:none}
@@ -123,6 +126,7 @@ body.focus .nav{border-bottom:0}
 #printSheet h1{font:700 22pt "Playfair Display",Georgia,serif;color:#093446;margin:0 0 4pt}#printSheet h2{font:700 14pt "Playfair Display",Georgia,serif;color:#093446;margin:14pt 0 6pt}
 #printSheet .pw{width:62%;margin:6pt auto}#printSheet table{border-collapse:collapse;width:100%}#printSheet td,#printSheet th{border-bottom:1px solid #ddd;padding:4pt 6pt;text-align:left;vertical-align:top}
 #printSheet .pd .quote,#printSheet .pd button{display:none}#printSheet .sec{break-inside:avoid}}
+.intro .acts{display:flex;gap:10px;flex-wrap:wrap}
 .legend{max-width:640px;margin:26px auto 6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.55}
 .legend p{margin:4px 0}.legend .lgh{font-weight:700;color:var(--navy);margin-bottom:6px}
 .sumnote{font-size:16px;line-height:1.55;color:var(--soft);max-width:36em;margin:12px auto 0}
@@ -237,7 +241,7 @@ function stage(){
   if(st.step>=0&&!st.p)st.step=-1;
   const g=$("stage"),i=st.step,n=st.a.filter(Boolean).length;g.closest(".step").classList.toggle("done",i>=12);
   $("results").hidden=i<12;$("mailSec").hidden=i<12;$("miniBuy").hidden=i<12;
-  if(i<0){g.innerHTML='<div class="intro"><p class="eye">Leadership Values Snapshot</p><h1>How do people experience your leadership?</h1><p style="color:var(--soft);margin:-4px 0 16px">Free · 12 questions · about 3 minutes · Based on the six values in <em>Broken at Work</em></p><p class="lead">You’ll see 12 statements, one at a time. For each one, choose how often it happened in the last month at work.</p><ul><li>If you lead people, you’ll rate your own leadership.</li><li>If you don’t, you’ll rate the leadership you experience.</li><li>There are no right answers. Your answers stay in your browser unless you ask for your plan by email.</li><li>You can go back and change an answer at any time.</li></ul><p class="prompt" style="margin-top:22px">Do you lead people at work?</p><div class="acts"><button class="btn solid" data-act="startL">Yes, I lead people</button><button class="btn line" data-act="startE">No, I don’t</button></div></div>';return;}
+  if(i<0){g.innerHTML='<div class="intro"><p class="eye">Leadership Values Snapshot</p><h1>How do people experience your leadership?</h1><p style="color:var(--soft);margin:-4px 0 16px">Free · 12 questions · about 3 minutes · Based on the six values in <em>Broken at Work</em></p><p class="lead">You’ll see 12 statements, one at a time. For each one, choose how often it happened in the last month at work.</p><ul><li>If you lead people, you’ll rate your own leadership.</li><li>If you don’t, you’ll rate the leadership you experience.</li><li>There are no right answers. Your answers stay in your browser unless you ask for your plan by email.</li><li>You can go back and change an answer at any time.</li></ul><p class="prompt" style="margin-top:22px">Do you lead people at work?</p><div class="acts"><button class="btn solid" data-act="startL">Yes, I lead people</button><button class="btn line" data-act="startE">No, I don’t</button></div><a class="bookcard" href="/broken-at-work"><img src="/images/book3d.webp" alt="Broken at Work by Paul Ladd" width="88" height="110"><span>Built on the six values in <strong><em>Broken at Work</em></strong> by Paul Ladd, a story about one leader repairing trust in a broken workplace.<br><b class="see">See the book &rarr;</b></span></a></div>';return;}
   if(i>=12){g.innerHTML='';results();return;}
   const sel=st.a[i];
   g.innerHTML='<div class="prog"><span>Question '+(i+1)+' of 12</span><span>'+n+' answered</span></div><div class="pbar"><span style="width:'+(i/12*100)+'%"></span></div><p class="prompt">'+(st.p==="E"?"In the last month at work, how often was this true for you?":"In the last month at work, how often did you\u2026")+'</p><p class="stmt">'+Q[i][st.p==="E"?2:1]+'</p>'+S.map((t,k)=>'<button type="button" class="ans" data-q="'+i+'" data-v="'+(k+1)+'" aria-pressed="'+(sel===k+1)+'"><span class="k">'+(k+1)+'</span>'+t+'</button>').join('')+(SIT.includes(i)?'<button type="button" class="ans na" data-q="'+i+'" data-v="6" aria-pressed="'+(sel===6)+'"><span class="k">6</span>Didn\u2019t come up this month</button>':'')+'<div class="stepnav">'+(i>0?'<button class="btn line" data-act="back">Back</button>':'<span></span>')+(sel?'<button class="btn solid" data-act="next">'+(i===11?'See my results':'Next')+'</button>':'<span class="hint">Choose an answer, or press 1 to 5.</span>')+'</div>';
