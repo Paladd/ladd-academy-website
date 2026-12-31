@@ -8,6 +8,7 @@
 // Optional Brevo contact attributes (created in Brevo > Contacts > Settings):
 //   FOCUS_VALUE (text), SNAPSHOT_PATH (text: Leader or Employee),
 //   FOCUS_BAND (text: High, Middle, Mixed or Low),
+//   SNAPSHOT_SCORES (text: the six scores), FOCUS_ANSWERS (text: the two answers for the focus value),
 //   WANTS_CORE (boolean), WANTS_CRUCIBLE (boolean)
 // If they don't exist yet, the contact is still saved without them.
 
@@ -65,6 +66,11 @@ export default async function handler(req, res) {
   if (path === "Leader" || path === "Employee") extra.SNAPSHOT_PATH = path;
   const fband = String(body.band || "");
   if (["High", "Middle", "Mixed", "Low"].includes(fband)) extra.FOCUS_BAND = fband;
+  const clean = (t, n) => String(t || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, n);
+  const scores = clean(body.scores, 200);
+  if (/^(Compassion|Empathy|Morality|Enlightenment|Nobility|Trust) /.test(scores)) extra.SNAPSHOT_SCORES = scores;
+  const answers = clean(body.answers, 400);
+  if (answers.startsWith("You said")) extra.FOCUS_ANSWERS = answers;
   if (body.interests && body.interests.core === true) extra.WANTS_CORE = true;
   if (body.interests && body.interests.crucible === true) extra.WANTS_CRUCIBLE = true;
 

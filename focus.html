@@ -116,6 +116,13 @@ body.focus .nav{border-bottom:0}
 .msg.hi{background:#EEF6F0;border-left:4px solid #2F7A4D}.msg.mid,.msg.mix{background:#FBF6EA;border-left:4px solid #C8962E}.msg.lo{background:#F4F1F8;border-left:4px solid #6B5B95}
 .why{font-size:16px;line-height:1.55;margin:0 0 14px}
 .ans.na{border-style:dashed}
+.saveit{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.saveit span{color:var(--soft);font-size:16px;flex:1 1 260px}
+#printSheet{display:none}
+@media print{body>*:not(#printSheet){display:none!important}#printSheet,#printSheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#printSheet{display:block;font:12pt/1.45 Inter,Arial,sans-serif;color:#1f2a33}
+#printSheet h1{font:700 22pt "Playfair Display",Georgia,serif;color:#093446;margin:0 0 4pt}#printSheet h2{font:700 14pt "Playfair Display",Georgia,serif;color:#093446;margin:14pt 0 6pt}
+#printSheet .pw{width:62%;margin:6pt auto}#printSheet table{border-collapse:collapse;width:100%}#printSheet td,#printSheet th{border-bottom:1px solid #ddd;padding:4pt 6pt;text-align:left;vertical-align:top}
+#printSheet .pd .quote,#printSheet .pd button{display:none}#printSheet .sec{break-inside:avoid}}
 .legend{max-width:640px;margin:26px auto 6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.55}
 .legend p{margin:4px 0}.legend .lgh{font-weight:700;color:var(--navy);margin-bottom:6px}
 .sumnote{font-size:16px;line-height:1.55;color:var(--soft);max-width:36em;margin:12px auto 0}
@@ -135,6 +142,7 @@ body.focus .nav{border-bottom:0}
   <div class="wheel resw" id="wheelRes"></div>
   <div class="detail" id="detail"></div>
   <div class="ask"><button class="btn line" data-act="retake">Retake the snapshot</button><span>Ask someone you work with to take it too, then compare what you each see. Send them <strong>laddacademy.com/focus</strong></span><button class="btn line" id="copy">Copy the link</button><span id="copied" aria-live="polite"></span></div>
+  <div class="saveit"><button class="btn solid" id="printBtn" type="button">Print or save as PDF</button><span>Your answers aren’t saved. Print or save your results before you close this page.</span></div>
   <p style="color:var(--soft);font-size:14px;margin-top:22px">This snapshot is for your own reflection. It is not a formal evaluation.</p>
 </div></section>
 
@@ -151,7 +159,7 @@ body.focus .nav{border-bottom:0}
   <p>We'll email you a short plan for your focus value, then a couple of follow-up notes drawn from the book. Unsubscribe anytime.</p>
   <form class="form" id="form" style="position:relative"><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input id="fname" placeholder="First name" autocomplete="given-name" required><input id="femail" type="email" placeholder="Email address" autocomplete="email" required><button class="btn gold" type="submit">Send my plan</button></form>
   <p id="ok" aria-live="polite" style="color:#E9C77E;font-weight:600"></p>
-  <p style="font-size:13px;color:#A9BAC7">No spam. We never sell your information. Unsubscribe anytime.</p>
+  <p style="font-size:13px;color:#A9BAC7">Your emails will include your six scores and your answers for your focus value, so you can find your results later. No spam. We never sell your information. Unsubscribe anytime.</p>
 </div></section>
 
 <style>
@@ -229,7 +237,7 @@ function stage(){
   if(st.step>=0&&!st.p)st.step=-1;
   const g=$("stage"),i=st.step,n=st.a.filter(Boolean).length;g.closest(".step").classList.toggle("done",i>=12);
   $("results").hidden=i<12;$("mailSec").hidden=i<12;$("miniBuy").hidden=i<12;
-  if(i<0){g.innerHTML='<div class="intro"><p class="eye">Leadership Values Snapshot</p><h1>How do people experience your leadership?</h1><p style="color:var(--soft);margin:-4px 0 16px">Free · 12 questions · about 3 minutes · Based on the six values in <em>Broken at Work</em></p><p class="lead">You’ll see 12 statements, one at a time. For each one, choose how often it happened in the last month at work.</p><ul><li>If you lead people, you’ll rate your own leadership.</li><li>If you don’t, you’ll rate the leadership you experience.</li><li>There are no right answers. Your answers aren’t sent anywhere.</li><li>You can go back and change an answer at any time.</li></ul><p class="prompt" style="margin-top:22px">Do you lead people at work?</p><div class="acts"><button class="btn solid" data-act="startL">Yes, I lead people</button><button class="btn line" data-act="startE">No, I don’t</button></div></div>';return;}
+  if(i<0){g.innerHTML='<div class="intro"><p class="eye">Leadership Values Snapshot</p><h1>How do people experience your leadership?</h1><p style="color:var(--soft);margin:-4px 0 16px">Free · 12 questions · about 3 minutes · Based on the six values in <em>Broken at Work</em></p><p class="lead">You’ll see 12 statements, one at a time. For each one, choose how often it happened in the last month at work.</p><ul><li>If you lead people, you’ll rate your own leadership.</li><li>If you don’t, you’ll rate the leadership you experience.</li><li>There are no right answers. Your answers stay in your browser unless you ask for your plan by email.</li><li>You can go back and change an answer at any time.</li></ul><p class="prompt" style="margin-top:22px">Do you lead people at work?</p><div class="acts"><button class="btn solid" data-act="startL">Yes, I lead people</button><button class="btn line" data-act="startE">No, I don’t</button></div></div>';return;}
   if(i>=12){g.innerHTML='';results();return;}
   const sel=st.a[i];
   g.innerHTML='<div class="prog"><span>Question '+(i+1)+' of 12</span><span>'+n+' answered</span></div><div class="pbar"><span style="width:'+(i/12*100)+'%"></span></div><p class="prompt">'+(st.p==="E"?"In the last month at work, how often was this true for you?":"In the last month at work, how often did you\u2026")+'</p><p class="stmt">'+Q[i][st.p==="E"?2:1]+'</p>'+S.map((t,k)=>'<button type="button" class="ans" data-q="'+i+'" data-v="'+(k+1)+'" aria-pressed="'+(sel===k+1)+'"><span class="k">'+(k+1)+'</span>'+t+'</button>').join('')+(SIT.includes(i)?'<button type="button" class="ans na" data-q="'+i+'" data-v="6" aria-pressed="'+(sel===6)+'"><span class="k">6</span>Didn\u2019t come up this month</button>':'')+'<div class="stepnav">'+(i>0?'<button class="btn line" data-act="back">Back</button>':'<span></span>')+(sel?'<button class="btn solid" data-act="next">'+(i===11?'See my results':'Next')+'</button>':'<span class="hint">Choose an answer, or press 1 to 5.</span>')+'</div>';
@@ -251,7 +259,20 @@ function results(){
   $("detail").innerHTML=v?'<span class="score">'+(v===f?'Your focus · ':'')+(sc[v]===null?'No score: neither moment came up this month':(E?'Leadership you experience: ':'Your score: ')+sc[v]+' out of 10')+'</span><h3>'+V[v].name+'</h3><p class="tag">'+V[v].tag+'</p>'+(function(){const r=band(v);return '<p class="you">'+r.you+'</p>'+(r.msg?'<div class="msg '+r.b+'">'+r.msg+'</div><p class="why"><strong>Why it matters:</strong> '+r.why+'</p>':'')+(r.b==="hi"?'<div class="breaks"><strong>When it\u2019s missing:</strong> '+V[v].brkL+'</div>':'');})()+'<h4 style="margin:0 0 4px;color:var(--navy)">'+(band(v).b==="hi"?'Keep it going this week':'Try this week')+'</h4><ul>'+(E?V[v].triesE:V[v].triesL).filter((t,i)=>i!==band(v).skip).map(t=>'<li>'+t+'</li>').join('')+'</ul><figure class="quote"><p class="qset">'+QT[v].set+'</p><blockquote>\u201c'+QT[v].q+'\u201d</blockquote><figcaption>Ryan Hawke, <em>Broken at Work</em>, Chapter '+QT[v].ch+'</figcaption></figure><p class="askq"><strong>'+(E?'A question for you this week:':'Ryan\u2019s question for this week:')+'</strong> '+(E?QT[v].askE:QT[v].askL)+'</p>'+(f&&v!==f?'<p style="margin-top:16px"><button class="btn line" data-view="'+f+'">Back to my focus: '+V[f].name+'</button></p>':''):'';
 }
 
+function buildPrint(){
+  const sc=scores(),KS=ORDER.filter(k=>sc[k]!==null),E=st.p==="E",W=["Never","Rarely","Sometimes","Often","Always"];
+  const lo=Math.min(...KS.map(k=>sc[k])),lows=KS.filter(k=>sc[k]===lo),f=lows.includes(st.pick)?st.pick:(lows.length===1?lows[0]:null);
+  let el=document.getElementById("printSheet");if(!el){el=document.createElement("div");el.id="printSheet";document.body.appendChild(el);}
+  const d=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  el.innerHTML='<h1>Leadership Values Snapshot</h1><p>'+d+' \u00b7 '+(E?"The leadership you experience":"Your own leadership")+' \u00b7 Based on the six values in <em>Broken at Work</em> by Paul Ladd</p>'
+   +'<p><strong>'+$("sumS").textContent+'</strong>'+$("strong").textContent+'<br><strong>Your focus this week: </strong>'+(f?V[f].name:"not chosen")+'</p>'
+   +'<div class="pw">'+wheel(f,true,sc).replace(/id="([^"]+)"/g,'id="P$1"').replace(/url\(#([^)]+)\)/g,'url(#P$1)').replace(/href="#([^"]+)"/g,'href="#P$1"')+'</div>'
+   +'<div class="sec"><h2>Your answers</h2><table><tr><th>Statement</th><th>Value</th><th>Answer</th></tr>'+Q.map((q,i)=>'<tr><td>'+q[E?2:1]+'</td><td>'+V[q[0]].name+'</td><td>'+(st.a[i]===6?"Didn\u2019t come up":W[st.a[i]-1]||"")+'</td></tr>').join("")+'</table></div>'
+   +(f?'<div class="sec pd"><h2>Your focus: '+V[f].name+'</h2>'+(function(){const keep=st.view;st.view=f;const h=$("detail").innerHTML;st.view=keep;return h;})()+'</div>':'')
+   +'<p style="margin-top:14pt;font-size:10pt;color:#555">laddacademy.com/focus \u00b7 This snapshot is for your own reflection. It is not a formal evaluation.</p>';
+}
 document.addEventListener("click",e=>{
+  if(e.target.closest("#printBtn")){const v0=st.view;const sc0=scores(),K0=ORDER.filter(k=>sc0[k]!==null),lo0=Math.min(...K0.map(k=>sc0[k])),l0=K0.filter(k=>sc0[k]===lo0),f0=l0.includes(st.pick)?st.pick:(l0.length===1?l0[0]:null);if(f0&&st.view!==f0){st.view=f0;results();}buildPrint();if(v0!==st.view){st.view=v0;results();}window.print();return;}
   const b=e.target.closest("[data-q]");
   if(b){const i=+b.dataset.q;st.a[i]=+b.dataset.v;stage();clearTimeout(tmr);tmr=setTimeout(()=>go(i+1),280);return;}
   const t=e.target.closest("[data-act]");
@@ -273,7 +294,7 @@ async function post(url,body){
 function focusKey(){const s=scores(),K=ORDER.filter(k=>s[k]!==null);const lo=Math.min(...K.map(k=>s[k])),lows=K.filter(k=>s[k]===lo);return lows.includes(st.pick)?st.pick:(lows.length===1?lows[0]:"");}
 $("form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]");b.disabled=true;$("ok").textContent="Saving...";
   const k=focusKey();
-  const r=await post("/api/subscribe",{firstName:$("fname").value,email:$("femail").value,source:"cement",focus:k?V[k].name:"",path:st.p==="E"?"Employee":"Leader",band:k?({hi:"High",mid:"Middle",mix:"Mixed",lo:"Low"})[band(k).b]||"":"",company:f.company.value});
+  const r=await post("/api/subscribe",{firstName:$("fname").value,email:$("femail").value,source:"cement",focus:k?V[k].name:"",path:st.p==="E"?"Employee":"Leader",band:k?({hi:"High",mid:"Middle",mix:"Mixed",lo:"Low"})[band(k).b]||"":"",scores:(function(){const S=scores();return ORDER.map(x=>V[x].name+" "+(S[x]===null?"n/a":S[x])).join(", ");})(),answers:k?band(k).you.replace(/<[^>]+>/g,""):"",company:f.company.value});
   b.disabled=false;$("ok").textContent=r.ok?"Thanks, "+$("fname").value.trim().split(" ")[0]+". Watch your inbox for your plan.":r.error;if(r.ok)f.reset();});
 const h={snapshot:fn=>{addEventListener("pagehide",()=>{try{sessionStorage.setItem("lf",JSON.stringify(fn()))}catch(e){}})},data:(()=>{try{return JSON.parse(sessionStorage.getItem("lf")||"{}")}catch(e){return{}}})()};
 function start(d){if(d&&d.r===3&&Array.isArray(d.a))st=Object.assign(st,d);st.r=3;view();}
