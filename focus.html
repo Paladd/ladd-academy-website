@@ -123,6 +123,7 @@ body.focus .nav{border-bottom:0}
 .saveit span{color:var(--soft);font-size:16px;flex:1 1 100%}
 .saveh{margin:0;font-weight:700;color:var(--navy);flex:1 1 100%}
 .savebtns{display:flex;gap:10px;flex-wrap:wrap}
+.tie.need{border-color:#B4462B;background:#FFF6F2}.needmsg{margin:0 0 8px;font-weight:700;color:#B4462B}
 .planpromo{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .planpromo p{margin:0 0 12px;font-size:16px;color:var(--ink)}
 .res{padding-bottom:40px}
@@ -254,7 +255,9 @@ function stage(){
   g.innerHTML='<div class="prog"><span>Question '+(i+1)+' of 12</span><span>'+n+' answered</span></div><div class="pbar"><span style="width:'+(i/12*100)+'%"></span></div><p class="prompt">'+(st.p==="E"?"In the last month at work, how often was this true for you?":"In the last month at work, how often did you\u2026")+'</p><p class="stmt">'+Q[i][st.p==="E"?2:1]+'</p>'+S.map((t,k)=>'<button type="button" class="ans" data-q="'+i+'" data-v="'+(k+1)+'" aria-pressed="'+(sel===k+1)+'"><span class="k">'+(k+1)+'</span>'+t+'</button>').join('')+(SIT.includes(i)?'<button type="button" class="ans na" data-q="'+i+'" data-v="6" aria-pressed="'+(sel===6)+'"><span class="k">6</span>Didn\u2019t come up this month</button>':'')+'<div class="stepnav">'+(i>0?'<button class="btn line" data-act="back">Back</button>':'<span></span>')+(sel?'<button class="btn solid" data-act="next">'+(i===11?'See my results':'Next')+'</button>':'<span class="hint">Choose an answer, or press 1 to 5.</span>')+'</div>';
 }
 function go(i){st.step=i;stage();scrollTo({top:0});}
-function toPlan(){const m=$("mailSec");if(!m||m.hidden)return;m.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{try{$("fname").focus({preventScroll:true});}catch(e){}},600);}
+function needPick(){const s=scores(),K=ORDER.filter(k=>s[k]!==null);if(!K.length)return false;const lo=Math.min(...K.map(k=>s[k])),lows=K.filter(k=>s[k]===lo);return lows.length>1&&!lows.includes(st.pick);}
+function askPick(){const t=document.querySelector("#tie .tie");if(!t)return;t.classList.add("need");let n=t.querySelector(".needmsg");if(!n){n=document.createElement("p");n.className="needmsg";n.textContent="Pick one first. Your plan is built on the value you choose.";t.prepend(n);}t.scrollIntoView({behavior:"smooth",block:"center"});}
+function toPlan(){const m=$("mailSec");if(!m||m.hidden)return;if(needPick()){askPick();return;}m.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{try{$("fname").focus({preventScroll:true});}catch(e){}},600);}
 addEventListener("afterprint",()=>{if(!$("results").hidden)setTimeout(toPlan,300);});
 function results(){
   const sc=scores(),KS=ORDER.filter(k=>sc[k]!==null);
@@ -308,6 +311,7 @@ async function post(url,body){
 function focusKey(){const s=scores(),K=ORDER.filter(k=>s[k]!==null);const lo=Math.min(...K.map(k=>s[k])),lows=K.filter(k=>s[k]===lo);return lows.includes(st.pick)?st.pick:(lows.length===1?lows[0]:"");}
 $("form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]");b.disabled=true;$("ok").textContent="Saving...";
   const k=focusKey();
+  if(!k&&typeof needPick==="function"&&needPick()){b.disabled=false;$("ok").textContent="Your lowest scores are tied. Pick one of them above first, then ask for your plan.";askPick();return;}
   const r=await post("/api/subscribe",{firstName:$("fname").value,email:$("femail").value,source:"cement",focus:k?V[k].name:"",path:st.p==="E"?"Employee":"Leader",band:k?({hi:"High",mid:"Middle",mix:"Mixed",lo:"Low"})[band(k).b]||"":"",scores:(function(){const S=scores();return ORDER.map(x=>V[x].name+" "+(S[x]===null?"n/a":S[x])).join(", ");})(),answers:k?band(k).you.replace(/<[^>]+>/g,""):"",company:f.company.value});
   b.disabled=false;$("ok").textContent=r.ok?"Thanks, "+$("fname").value.trim().split(" ")[0]+". Watch your inbox for your plan.":r.error;if(r.ok)f.reset();});
 const h={snapshot:fn=>{addEventListener("pagehide",()=>{try{sessionStorage.setItem("lf",JSON.stringify(fn()))}catch(e){}})},data:(()=>{try{return JSON.parse(sessionStorage.getItem("lf")||"{}")}catch(e){return{}}})()};
