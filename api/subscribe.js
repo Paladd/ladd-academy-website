@@ -28,6 +28,21 @@ async function addContact(apiKey, payload) {
   });
 }
 
+// Take a returning person off the snapshot list first, so adding them back
+// counts as a new sign-up and Brevo starts the emails again with their new results.
+// A person who isn't on the list yet makes Brevo answer 400; that's fine.
+async function removeFromList(apiKey, listId, email) {
+  try {
+    await fetch(`https://api.brevo.com/v3/contacts/lists/${listId}/contacts/remove`, {
+      method: "POST",
+      headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ emails: [email] }),
+    });
+  } catch (err) {
+    console.warn("Could not take the contact off the list first", err);
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -76,6 +91,7 @@ export default async function handler(req, res) {
 
   const base = { email, listIds: [listId], updateEnabled: true }; // existing contacts are added to the list
   try {
+    if (source === "cement") await removeFromList(apiKey, listId, email);
     let r = await addContact(apiKey, { ...base, attributes: { FIRSTNAME: firstName, ...extra } });
 
     // If Brevo rejects the extra details (for example, the attributes don't exist yet),
