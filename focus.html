@@ -227,7 +227,6 @@ function wheel(f,res,sc){
     V[k].bul.forEach((b,j)=>o+='<text x="'+tx+'" y="'+(ty+98+j*18)+'" font-size="13" fill="'+s+'">\u2022 '+b+'</text>');
     o+='</g>';}
     if(res&&on){const g0=-120+60*i+1.5,g1=g0+57,[hx0,hy0]=pt(g0,BR),[hx1,hy1]=pt(g1,BR);o+='<path pointer-events="none" d="M'+hx0+' '+hy0+'A'+BR+' '+BR+' 0 0 1 '+hx1+' '+hy1+'" fill="none" stroke="#C8962E" stroke-width="42"/>';}
-    {const fs=res?19:16,am=-90+60*i,low=Math.sin(am*P)>0.2,rr=low?BR+5:BR-5,rc=low?rr-fs*0.36:rr+fs*0.36,L=V[k].brk.length*fs*0.55+22,ang=L/rc*180/Math.PI,[cx0,cy0]=pt(am-ang/2,rc),[cx1,cy1]=pt(am+ang/2,rc);o+='<path pointer-events="none" d="M'+cx0+' '+cy0+'A'+rc+' '+rc+' 0 0 1 '+cx1+' '+cy1+'" fill="none" stroke="#FFFDF8" stroke-opacity="0.92" stroke-width="'+(fs*1.55)+'" stroke-linecap="round"/>';}
     o+='<text pointer-events="none" font-family="Inter,system-ui,sans-serif" font-size="'+(res?19:16)+'" font-style="italic" font-weight="600" fill="#2E2107" text-anchor="middle"><textPath href="#bp'+k+(res?'R':'T')+'" startOffset="50%">'+V[k].brk+'</textPath></text>';
   });
   o+='<circle cx="'+c+'" cy="'+c+'" r="'+(r-10)+'" fill="#093446" stroke="#C8962E" stroke-width="3"/>';
