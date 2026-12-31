@@ -124,6 +124,7 @@ body.focus .nav{border-bottom:0}
 .saveh{margin:0;font-weight:700;color:var(--navy);flex:1 1 100%}
 .savebtns{display:flex;gap:10px;flex-wrap:wrap}
 .pname{display:block;flex:1 1 100%;font-size:14px;color:var(--soft)}.pname input{display:block;margin-top:4px;width:100%;max-width:320px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;color:var(--ink)}
+.tienote{margin:10px 0 0;font-size:14px;color:var(--soft)}
 .tie.need{border-color:#B4462B;background:#FFF6F2}.needmsg{margin:0 0 8px;font-weight:700;color:#B4462B}
 .planpromo{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .planpromo p{margin:0 0 12px;font-size:16px;color:var(--ink)}
@@ -266,7 +267,7 @@ function results(){
   const f=lows.includes(st.pick)?st.pick:(lows.length===1?lows[0]:null),v=st.view||f;
   const E=st.p==="E";$("sumS").textContent=E?"Strongest in the leadership you experience: ":"Your strongest value: ";$("sumF").textContent=E?"Your focus this week: ":"Your focus this week: ";$("strong").textContent=hi===lo?"all six are even":tops.map(k=>V[k].name).join(" and ");
   $("focus").textContent=f?V[f].name:"choose one below";
-  $("tie").innerHTML=lows.length>1?'<div class="tie">'+(hi===lo?'Your ratings are the same for all six values.':'These values tied for lowest.')+' Pick one to practice:<br>'+lows.map(k=>'<button type="button" class="btn line" style="min-height:40px;margin:8px 4px 0" data-pick="'+k+'">'+V[k].name+'</button>').join('')+'</div>':'';
+  $("tie").innerHTML=lows.length>1?'<div class="tie">'+(hi===lo?'Your ratings are the same for all six values.':'These values tied for lowest.')+' Pick one to practice:<br>'+lows.map(k=>'<button type="button" class="btn line" style="min-height:40px;margin:8px 4px 0" data-pick="'+k+'">'+V[k].name+'</button>').join('')+'<p class="tienote">Focus on one value at a time. After your week, take the snapshot again and pick the next one.</p></div>':'';
   const word=n=>n>=9?"almost always":n>=7?"often":n>=5?"sometimes":"rarely";
   $("sumNote").textContent=(hi===lo?"Your scores came out even, so pick the value you most want to work on.":
     lo>=8?(E?"The scores are high across all six values. Your focus is the one with the most room to grow, even though it is still high.":"Your scores are high across all six values. Your focus is the one with the most room to grow, even though it is still high."):
