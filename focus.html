@@ -123,6 +123,7 @@ body.focus .nav{border-bottom:0}
 .saveit span{color:var(--soft);font-size:16px;flex:1 1 100%}
 .saveh{margin:0;font-weight:700;color:var(--navy);flex:1 1 100%}
 .savebtns{display:flex;gap:10px;flex-wrap:wrap}
+.pname{display:block;flex:1 1 100%;font-size:14px;color:var(--soft)}.pname input{display:block;margin-top:4px;width:100%;max-width:320px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;color:var(--ink)}
 .tie.need{border-color:#B4462B;background:#FFF6F2}.needmsg{margin:0 0 8px;font-weight:700;color:#B4462B}
 .planpromo{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .planpromo p{margin:0 0 12px;font-size:16px;color:var(--ink)}
@@ -154,7 +155,7 @@ body.focus .nav{border-bottom:0}
   <div class="wheel resw" id="wheelRes"></div>
   <div class="detail" id="detail"></div>
   <div class="ask"><button class="btn line" data-act="retake">Retake the snapshot</button><span>Ask someone you work with to take it too, then compare what you each see. Send them <strong>laddacademy.com/focus</strong></span><button class="btn line" id="copy">Copy the link</button><span id="copied" aria-live="polite"></span></div>
-  <div class="saveit"><p class="saveh">Keep your results</p><span>Your answers aren’t saved on this site. Get your plan by email, which includes your scores, or print your results before you close this page.</span><div class="savebtns"><button class="btn solid" type="button" data-act="toplan">Email me my plan</button><button class="btn line" id="printBtn" type="button">Print or save as PDF</button></div></div>
+  <div class="saveit"><p class="saveh">Keep your results</p><span>Your answers aren’t saved on this site. Get your plan by email, which includes your scores, or print your results before you close this page.</span><label class="pname">Name for the printout (optional)<input id="pname" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></label><div class="savebtns"><button class="btn solid" type="button" data-act="toplan">Email me my plan</button><button class="btn line" id="printBtn" type="button">Print or save as PDF</button></div></div>
   <p style="color:var(--soft);font-size:14px;margin-top:22px">This snapshot is for your own reflection. It is not a formal evaluation.</p>
 </div></section>
 
@@ -280,15 +281,17 @@ function buildPrint(){
   const lo=Math.min(...KS.map(k=>sc[k])),lows=KS.filter(k=>sc[k]===lo),f=lows.includes(st.pick)?st.pick:(lows.length===1?lows[0]:null);
   let el=document.getElementById("printSheet");if(!el){el=document.createElement("div");el.id="printSheet";document.body.appendChild(el);}
   const d=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
-  el.innerHTML='<h1>Leadership Values Snapshot</h1><p>'+d+' \u00b7 '+(E?"The leadership you experience":"Your own leadership")+' \u00b7 Based on the six values in <em>Broken at Work</em> by Paul Ladd</p>'
-   +'<p><strong>'+$("sumS").textContent+'</strong>'+$("strong").textContent+'<br><strong>Your focus this week: </strong>'+(f?V[f].name:"not chosen")+'</p>'
+  const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  const nm=(($("pname")&&$("pname").value)||($("fname")&&$("fname").value)||"").trim().slice(0,60);
+  el.innerHTML='<h1>Leadership Values Snapshot'+(nm?' for '+esc(nm):'')+'</h1><p>'+d+' \u00b7 '+(E?"The leadership you experience":"Your own leadership")+' \u00b7 Based on the six values in <em>Broken at Work</em> by Paul Ladd</p>'
+   +'<p><strong>'+$("sumS").textContent+'</strong>'+$("strong").textContent+'<br><strong>Your focus this week: </strong>'+(f?V[f].name:"not chosen")+'</p><p>'+$("sumNote").textContent+'</p>'
    +'<div class="pw">'+wheel(f,true,sc).replace(/id="([^"]+)"/g,'id="P$1"').replace(/url\(#([^)]+)\)/g,'url(#P$1)').replace(/href="#([^"]+)"/g,'href="#P$1"')+'</div>'
    +'<div class="sec"><h2>Your answers</h2><table><tr><th>Statement</th><th>Value</th><th>Answer</th></tr>'+Q.map((q,i)=>'<tr><td>'+q[E?2:1]+'</td><td>'+V[q[0]].name+'</td><td>'+(st.a[i]===6?"Didn\u2019t come up":W[st.a[i]-1]||"")+'</td></tr>').join("")+'</table></div>'
    +(f?'<div class="sec pd"><h2>Your focus: '+V[f].name+'</h2>'+(function(){const keep=st.view;st.view=f;const h=$("detail").innerHTML;st.view=keep;return h;})()+'</div>':'')
    +'<p style="margin-top:14pt;font-size:10pt;color:#555">Get your one-week practice plan by email at laddacademy.com/focus<br>This snapshot is for your own reflection. It is not a formal evaluation.</p>';
 }
 document.addEventListener("click",e=>{
-  if(e.target.closest("#printBtn")){const v0=st.view;const sc0=scores(),K0=ORDER.filter(k=>sc0[k]!==null),lo0=Math.min(...K0.map(k=>sc0[k])),l0=K0.filter(k=>sc0[k]===lo0),f0=l0.includes(st.pick)?st.pick:(l0.length===1?l0[0]:null);if(f0&&st.view!==f0){st.view=f0;results();}buildPrint();if(v0!==st.view){st.view=v0;results();}window.print();return;}
+  if(e.target.closest("#printBtn")){if(needPick()){askPick();return;}const v0=st.view;const sc0=scores(),K0=ORDER.filter(k=>sc0[k]!==null),lo0=Math.min(...K0.map(k=>sc0[k])),l0=K0.filter(k=>sc0[k]===lo0),f0=l0.includes(st.pick)?st.pick:(l0.length===1?l0[0]:null);if(f0&&st.view!==f0){st.view=f0;results();}buildPrint();if(v0!==st.view){st.view=v0;results();}window.print();return;}
   const b=e.target.closest("[data-q]");
   if(b){const i=+b.dataset.q;st.a[i]=+b.dataset.v;stage();clearTimeout(tmr);tmr=setTimeout(()=>go(i+1),280);return;}
   const t=e.target.closest("[data-act]");
