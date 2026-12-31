@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   }
   body = body || {};
 
-  if (body.company) return res.status(200).json({ ok: true }); // bot trap
+  if (body.company) { console.warn("Hidden anti-spam field was filled; sign-up skipped"); return res.status(200).json({ ok: true }); } // bot trap
 
   const name = String(body.name || "").trim().slice(0, 120);
   const email = String(body.email || "").trim().slice(0, 254);

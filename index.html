@@ -232,7 +232,7 @@ section{padding-block:84px}
   <p class="eye" style="color:#E9C77E">Stay connected</p>
   <h2>Your next step starts with one question: <em style="color:#E9C77E">who are you when life presses in?</em></h2>
   <p>Join the LADD Academy mailing list for leadership ideas, news about the book, and the first word on new programs, research and resources.</p>
-  <form class="form" id="form" style="position:relative"><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <form class="form" id="form" style="position:relative"><input type="text" name="lgx_hp" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="row3"><input type="text" id="fname" placeholder="First name" autocomplete="given-name" required><input type="email" id="femail" placeholder="Email address" autocomplete="email" required><button class="btn gold" type="submit">Join the list</button></div>
     <fieldset class="picks"><legend>Also tell me when these open (optional):</legend>
       <label><input type="checkbox" id="i-core"> CORE Blueprint</label>
@@ -257,7 +257,7 @@ section{padding-block:84px}
     <h2>Get in touch</h2>
     <p class="lead">Questions about the book, the coming tools, or anything else? Send a note and Paul will reply by email.</p>
   </div>
-  <form class="cform" id="cform" style="position:relative"><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <form class="cform" id="cform" style="position:relative"><input type="text" name="lgx_hp" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div><label for="cname">Name</label><input id="cname" autocomplete="name" required></div>
     <div><label for="cemail">Email</label><input id="cemail" type="email" autocomplete="email" required></div>
     <div><label for="cmsg">Message</label><textarea id="cmsg" required></textarea></div>
@@ -287,12 +287,12 @@ async function post(url,body){
   catch(err){return{ok:false,error:"We couldn't reach the server. Please check your connection and try again."};}
 }
 $("form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]");b.disabled=true;$("ok").textContent="Saving...";
-  const r=await post("/api/subscribe",{firstName:$("fname").value,email:$("femail").value,source:"home",interests:{core:$("i-core").checked,crucible:$("i-crucible").checked},company:f.company.value});
+  const r=await post("/api/subscribe",{firstName:$("fname").value,email:$("femail").value,source:"home",interests:{core:$("i-core").checked,crucible:$("i-crucible").checked},company:f.lgx_hp.value});
   b.disabled=false;$("ok").textContent=r.ok?"Thanks, "+$("fname").value.trim().split(" ")[0]+". You're on the list.":r.error;if(r.ok)f.reset();});
 try{history.scrollRestoration="manual";}catch(err){}
 addEventListener("load",()=>setTimeout(()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else scrollTo(0,0);},0));
 $("cform").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]");b.disabled=true;$("cok").textContent="Sending...";
-  const r=await post("/api/contact",{name:$("cname").value,email:$("cemail").value,message:$("cmsg").value,company:f.company.value});
+  const r=await post("/api/contact",{name:$("cname").value,email:$("cemail").value,message:$("cmsg").value,company:f.lgx_hp.value});
   b.disabled=false;$("cok").textContent=r.ok?"Thank you. Your message is on its way to Paul.":r.error;if(r.ok)f.reset();});
 }
 </script>

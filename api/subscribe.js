@@ -56,7 +56,7 @@ export default async function handler(req, res) {
   body = body || {};
 
   // Hidden field that people never fill in. Bots often do.
-  if (body.company) return res.status(200).json({ ok: true });
+  if (body.company) { console.warn("Hidden anti-spam field was filled; sign-up skipped"); return res.status(200).json({ ok: true }); }
 
   const firstName = String(body.firstName || "").trim().slice(0, 80);
   const email = String(body.email || "").trim().toLowerCase().slice(0, 254);
