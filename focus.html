@@ -123,6 +123,7 @@ body.focus .nav{border-bottom:0}
 .saveit span{color:var(--soft);font-size:16px;flex:1 1 100%}
 .saveh{margin:0;font-weight:700;color:var(--navy);flex:1 1 100%}
 .savebtns{display:flex;gap:10px;flex-wrap:wrap}
+.printnote{flex:1 1 100%;margin:0;padding:10px 12px;border-radius:8px;background:#FFF6F2;border:1px solid #E8C9BD;color:var(--ink);font-size:15px}
 .pname{display:block;flex:1 1 100%;font-size:14px;color:var(--soft)}.pname input{display:block;margin-top:4px;width:100%;max-width:320px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;color:var(--ink)}
 .tienote{margin:10px 0 0;font-size:14px;color:var(--soft)}
 .tie.need{border-color:#B4462B;background:#FFF6F2}.needmsg{margin:0 0 8px;font-weight:700;color:#B4462B}
@@ -156,7 +157,7 @@ body.focus .nav{border-bottom:0}
   <div class="wheel resw" id="wheelRes"></div>
   <div class="detail" id="detail"></div>
   <div class="ask"><button class="btn line" data-act="retake">Retake the snapshot</button><span>Ask someone you work with to take it too, then compare what you each see. Send them <strong>laddacademy.com/focus</strong></span><button class="btn line" id="copy">Copy the link</button><span id="copied" aria-live="polite"></span></div>
-  <div class="saveit"><p class="saveh">Keep your results</p><span>Your answers aren’t saved on this site. Get your plan by email, which includes your scores, or print your results before you close this page.</span><label class="pname">Name for the printout (optional)<input id="pname" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></label><div class="savebtns"><button class="btn solid" type="button" data-act="toplan">Email me my plan</button><button class="btn line" id="printBtn" type="button">Print or save as PDF</button></div></div>
+  <div class="saveit"><p class="saveh">Keep your results</p><span>Your answers aren’t saved on this site. Get your plan by email, which includes your scores, or print your results before you close this page.</span><label class="pname">Name for the printout (optional)<input id="pname" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></label><div class="savebtns"><button class="btn solid" type="button" data-act="toplan">Email me my plan</button><button class="btn line" id="printBtn" type="button">Print or save as PDF</button></div><p class="printnote" id="printNote" hidden>This browser didn’t open a print window. Try your browser’s Share or menu button and choose Print, open this page in Safari or Chrome, or take screenshots. You can also get your plan by email, which includes your scores.</p></div>
   <p style="color:var(--soft);font-size:14px;margin-top:22px">This snapshot is for your own reflection. It is not a formal evaluation.</p>
 </div></section>
 
@@ -260,6 +261,7 @@ function go(i){st.step=i;stage();scrollTo({top:0});}
 function needPick(){const s=scores(),K=ORDER.filter(k=>s[k]!==null);if(!K.length)return false;const lo=Math.min(...K.map(k=>s[k])),lows=K.filter(k=>s[k]===lo);return lows.length>1&&!lows.includes(st.pick);}
 function askPick(){const t=document.querySelector("#tie .tie");if(!t)return;t.classList.add("need");let n=t.querySelector(".needmsg");if(!n){n=document.createElement("p");n.className="needmsg";n.textContent="Pick one first. Your plan is built on the value you choose.";t.prepend(n);}t.scrollIntoView({behavior:"smooth",block:"center"});}
 function toPlan(){const m=$("mailSec");if(!m||m.hidden)return;if(needPick()){askPick();return;}m.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{try{$("fname").focus({preventScroll:true});}catch(e){}},600);}
+addEventListener("beforeprint",()=>{window.__pp=true;});
 addEventListener("afterprint",()=>{if(!$("results").hidden)setTimeout(toPlan,300);});
 function results(){
   const sc=scores(),KS=ORDER.filter(k=>sc[k]!==null);
@@ -292,7 +294,7 @@ function buildPrint(){
    +'<p style="margin-top:14pt;font-size:10pt;color:#555">Get your one-week practice plan by email at laddacademy.com/focus<br>This snapshot is for your own reflection. It is not a formal evaluation.</p>';
 }
 document.addEventListener("click",e=>{
-  if(e.target.closest("#printBtn")){if(needPick()){askPick();return;}const v0=st.view;const sc0=scores(),K0=ORDER.filter(k=>sc0[k]!==null),lo0=Math.min(...K0.map(k=>sc0[k])),l0=K0.filter(k=>sc0[k]===lo0),f0=l0.includes(st.pick)?st.pick:(l0.length===1?l0[0]:null);if(f0&&st.view!==f0){st.view=f0;results();}buildPrint();if(v0!==st.view){st.view=v0;results();}window.print();return;}
+  if(e.target.closest("#printBtn")){if(needPick()){askPick();return;}const v0=st.view;const sc0=scores(),K0=ORDER.filter(k=>sc0[k]!==null),lo0=Math.min(...K0.map(k=>sc0[k])),l0=K0.filter(k=>sc0[k]===lo0),f0=l0.includes(st.pick)?st.pick:(l0.length===1?l0[0]:null);if(f0&&st.view!==f0){st.view=f0;results();}buildPrint();if(v0!==st.view){st.view=v0;results();}window.__pp=false;const pn=$("printNote");if(pn)pn.hidden=true;try{window.print();}catch(err){}setTimeout(()=>{if(!window.__pp&&pn)pn.hidden=false;},1500);return;}
   const b=e.target.closest("[data-q]");
   if(b){const i=+b.dataset.q;st.a[i]=+b.dataset.v;stage();clearTimeout(tmr);tmr=setTimeout(()=>go(i+1),280);return;}
   const t=e.target.closest("[data-act]");
